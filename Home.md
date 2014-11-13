@@ -8,7 +8,7 @@ The **esd** library has been built with the emphasis of traceability, compatibil
 
 As the library has been built on R system, it inherits from the large number of R built-in functions and procedures.
 
->* [How to install the package and load the library?](https://github.com/metno/esd/wiki/0.-How-to-install%3F)
+>* [How to install the package and load the library?](https://github.com/metno/esd/wiki/0.-How-to-install%3F-%28completed%29)
 * [Some recommendations before starting using the library.](https://github.com/metno/esd/wiki/1.-Before-Starting)
 
 The **esd** library can be easily tailored to various downscaling projects with few adaptations such as the few examples shown here. 
