@@ -1,1 +1,1 @@
-Copyright MET Norway 2014
+MET Norway 2014
