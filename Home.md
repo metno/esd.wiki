@@ -2,6 +2,8 @@ Welcome to the esd wiki!
 
 The **esd** R package or library is made freely available by the Norwegian Meteorological Institute ([MET Norway](www.met.no)) and is for use by the climate community. It was primarily built for statistical downscaling of climate variables and parameters form global climate models (e.g. ENSEMBLEs, CMIP3/5 model results), and has recently been extended to deal with data I/O (e.g. global climate datasets), statistical analysis, and visualization.
 
+If you use **esd** and want to register, please use [our form](https://docs.google.com/forms/d/1YkS6m0Lod5xoPVoULYG_t9fBn1h7wqsIo-K1IfpCRU4/edit). If we know that there are many who use it, then it  will give us stronger justification to spend our effort on further developement. 
+
 It consists in i) retrieving and manipulating large samples of climate and model data from various sources, ii) computing Empirical Orthogonal Functions (EOFs), Principal Component Analysis (PCA), and Multi-Variate Regressions (MVRs) using very simple R commands and procedures (See Examples).
 
 The **esd** library has been built with the emphasis of traceability, compatibility, and transparency of the data, methods, procedures, and results. 
