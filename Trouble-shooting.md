@@ -13,26 +13,31 @@ One solution is to read in the data 'manually':
 
 ```r2
 ## Sea surface temperature data from http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html
-  ncid <- nc_open('sst.mnmean.nc')
+  ## Get sea surface temperatures from NOAA
+
+  ## Read the data 'manually' 
+  ncid <- nc_open('/disk1/sst.mnmean.nc')
   x <- ncvar_get(ncid,'sst')
   lon <-  ncvar_get(ncid,'lon')
   lat <-  ncvar_get(ncid,'lat')
   tim <-  ncvar_get(ncid,'time')
   nc_close(ncid)
+  ## Read the land-sea mask
   ncid <- nc_open('/disk1/lsmask.nc')
   lsm <- ncvar_get(ncid)
   nc_close(ncid)
+  ## Prepare the data
   d <- dim(x)
   dim(x) <- c(d[1]*d[2],d[3])
-  x[c(lsm)==0,] <- NA
+  x[c(lsm)==0,] <- NA  # Set land-points to NA
   X <- zoo(t(x),order.by=as.Date(tim + julian(as.Date('1800-1-1'))))
   sst <- as.field(X,lon=lon,lat=lat,param='sst',unit='deg C',
                   longname='Sea surface Temperature',ref='Reynolds OI SST',
-   src='NOAA Optimum Interpolation (OI) Sea Surface Temperature (SST) V2'
+   src='NOAA Optimum Interpolation (OI) Sea Surface Temperature (SST) V2',
    url='http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html')
   
   ## Estimate annual mean SST:
   SST <- annual(sst)
-  SST <- subset(SST,it=c(start(SST),2014))
+  SST <- subset(SST,it=c(start(SST),2014)) # Remove the incomplete 2015
   save(file='/disk1/SST.rda',SST,sst)
 ```
