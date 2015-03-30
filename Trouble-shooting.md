@@ -27,7 +27,9 @@ One solution is to read in the data 'manually':
   x[c(lsm)==0,] <- NA
   X <- zoo(t(x),order.by=as.Date(tim + julian(as.Date('1800-1-1'))))
   sst <- as.field(X,lon=lon,lat=lat,param='sst',unit='deg C',
-                  longname='Sea surface Temperature',ref='Reynolds OI SST')
+                  longname='Sea surface Temperature',ref='Reynolds OI SST',
+   src='NOAA Optimum Interpolation (OI) Sea Surface Temperature (SST) V2'
+   url='http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html')
   
   ## Estimate annual mean SST:
   SST <- annual(sst)
