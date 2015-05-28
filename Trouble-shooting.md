@@ -41,3 +41,19 @@ One solution is to read in the data 'manually':
   SST <- subset(SST,it=c(start(SST),2014)) # Remove the incomplete 2015
   save(file='/disk1/SST.rda',SST,sst)
 ```
+
+There have been some problems for some windows platforms which may be due to different language set-ups in R and in Windows:
+
+```r2
+install_local('../Downloads/esd-master.zip')
+Installing esd
+"C:/Program Files/R/R-3.2.0/bin/x64/R" --no-site-file --no-environ --no-save  \
+  --no-restore CMD INSTALL  \
+  "C:/Users/mja/AppData/Local/Temp/RtmpqIAipE/devtools2ce473df32e8/esd-master"  \
+  --library="C:/Users/mja/Documents/R/win-library/3.2" --install-tests
+
+C:\Program gjenkjennes ikke som en intern eller ekstern kommando,
+kj›rbart program eller satsvis fil.
+Error: Command failed (1)
+```
+A possible fix may be to either install R directly under 'C:/' or create a symbolic link called 'Program Files' on 'C:\' that points to the correct directory holding the folder 'R'. 
