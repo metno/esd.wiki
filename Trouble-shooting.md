@@ -57,3 +57,12 @@ kj›rbart program eller satsvis fil.
 Error: Command failed (1)
 ```
 A possible fix may be to either install R directly under 'C:/' or create a symbolic link called 'Program Files' on 'C:\' that points to the correct directory holding the folder 'R'. 
+
+## Crash
+
+```r2
+ *** caught segfault ***
+address 0x58, cause 'memory not mapped'
+```
+
+Happens when reading netCDF files (retrieve). Check ifd you have the latest version of ncdf. Also try ncdf4.
