@@ -8,6 +8,14 @@ The messages produced may give you a clue about the problem. Also try the exampl
 
 The `esd` package comes with some sample data like `Oslo`, `Ferder`, `bjornholt`, `NACD` (`station(src='nacd')`) and large-scale filtered versions of some reanalyses (see eg `?t2m.NCEP`). If you have troubles, then you can try to repeat the analysis with data objects provided in `esd` to see if the problem is related to the structure of the data objects - sometimes a mis-specified attribute may cause the the analysis to halt.
 
+Another general approach to debug the code is to use ```trace()``` and ```traceback()``` to identify the function causing the computation to stop. E.g.
+
+```r2
+data(Oslo)
+trace(PCA(Oslo))
+traceback()
+```
+
 ## Problem reading in netCDF data
 One solution is to read in the data 'manually':
 
