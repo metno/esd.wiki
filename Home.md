@@ -4,7 +4,7 @@ The **esd** R package or library is made freely available by the Norwegian Meteo
 
 If you use **esd** and want to register, please use [our form](https://docs.google.com/forms/d/1YkS6m0Lod5xoPVoULYG_t9fBn1h7wqsIo-K1IfpCRU4/edit). If we know that there are many who use it, then it  will give us stronger justification to spend our effort on further developement. We also have a [Facebook page](https://www.facebook.com/Rclimateanalysis) where we announce changes etc.
 
-Please cite the esd package as following: > _Benestad et al.. (2015). esd V1.0. Zenodo. 10.5281/zenodo.29385 (http://dx.doi.org/10.5281/zenodo.29385)_.
+Please cite the esd package as following: _Benestad et al.. (2015). esd V1.0. Zenodo. 10.5281/zenodo.29385 (http://dx.doi.org/10.5281/zenodo.29385)_.
 
 The **esd** is a new generation of analysis and downscaling tool that originated from **clim.pact**, and the [compendium](http://rcg.gvc.gu.se/edu/esd.pdf) on downscaling still applies to **esd** in general, but the examples are old and specific to **clim.pact**.
 
