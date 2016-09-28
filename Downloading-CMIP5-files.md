@@ -10,7 +10,8 @@ You can try this script to make the process of downloading many files in connect
 ## Updated by           kajsa.parding@met.no
 ## last updates         2016-09-27
 
-cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),varid=c('tas','pr','psl'),
+cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),
+                           varid=c('tas','pr','psl'),
                            url="http://climexp.knmi.nl/CMIP5/monthly/", 
 			   path=NULL,off=FALSE,force=FALSE,verbose=FALSE) {
   if(verbose) print("cmip5.download")
