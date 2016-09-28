@@ -3,7 +3,8 @@ You can try this script to make the process of downloading many files in connect
 ```r2
 # Description / download.cmip5 !
 
-# This script allows downloading CMIP5 climate variables automatically from the climate explorer KNMI Web link "http://climexp.knmi.nl"
+# This script allows downloading CMIP5 climate variables automatically from 
+#  the climate explorer KNMI Web link "http://climexp.knmi.nl"
 
 ## Created by           abdlekader.mezghani@met.no 
 ## Created              2012-09-18
@@ -42,19 +43,19 @@ cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),
         
         if (!file.exists(destfile) | force) {
           ## Update output filename with attributes:
-          urlfile  <- paste(url,ivar,sep="")      # add var directory
-          urlfile  <- paste(urlfile,ivar,sep="/") # add v.name
-          urlfile  <- paste(urlfile,"_Amon_ens_",sep="") 	# add text
-          urlfile  <- paste(urlfile,iexp,sep="") 	# add exp.name
-          urlfile  <- paste(urlfile,run.id,sep="_") 		# add exp ID number
-          urlfile  <- paste(urlfile,".nc",sep="") 		# add file ext
+          urlfile  <- paste(url,ivar,sep="")             # add var directory
+          urlfile  <- paste(urlfile,ivar,sep="/")        # add v.name
+          urlfile  <- paste(urlfile,"_Amon_ens_",sep="") # add text
+          urlfile  <- paste(urlfile,iexp,sep="")         # add exp.name
+          urlfile  <- paste(urlfile,run.id,sep="_")      # add exp ID number
+          urlfile  <- paste(urlfile,".nc",sep="")        # add file ext
                     
           download.file(url = urlfile, destfile, method = "auto", 
                         quiet = FALSE, mode = "w", cacheOK = TRUE)
                       
         }
       }
-    }# End for   
+    } # End for   
   }
 }
 
