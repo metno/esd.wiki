@@ -5,10 +5,10 @@ You can try this script to make the process of downloading many files in connect
 
 # This script allows downloading CMIP5 climate variables automatically from the climate explorer KNMI Web link "http://climexp.knmi.nl"
 
-## Created by 	     	abdlekader.mezghani@met.no 
-## Created  		2012-09-18
-## Updated by		kajsa.parding@met.no
-## last updates	        2016-09-27
+## Created by           abdlekader.mezghani@met.no 
+## Created              2012-09-18
+## Updated by           kajsa.parding@met.no
+## last updates         2016-09-27
 
 cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),varid=c('tas','pr','psl'),
                            url="http://climexp.knmi.nl/CMIP5/monthly/", 
