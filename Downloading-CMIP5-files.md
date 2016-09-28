@@ -29,7 +29,8 @@ cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),
         else run.id <- as.character(irun)
         
         ## Create output directory for the climate experiment
-        path.exp <- file.path(path,experiment[grep(iexp,experiment)],fsep = .Platform$file.sep)
+        path.exp <- file.path(path,experiment[grep(iexp,experiment)],
+                              fsep = .Platform$file.sep)
         if (!file.exists(path.exp)) dir.create(path.exp)
         print(path.exp[grep(iexp,experiment)])
         ## Define the output file
@@ -48,7 +49,8 @@ cmip5.download <- function(experiment=c('rcp26','rcp45','rcp60','rcp85'),
           urlfile  <- paste(urlfile,run.id,sep="_") 		# add exp ID number
           urlfile  <- paste(urlfile,".nc",sep="") 		# add file ext
                     
-          download.file(url = urlfile, destfile, method = "auto", quiet = FALSE, mode = "w", cacheOK = TRUE)
+          download.file(url = urlfile, destfile, method = "auto", 
+                        quiet = FALSE, mode = "w", cacheOK = TRUE)
                       
         }
       }
