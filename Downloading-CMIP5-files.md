@@ -6,7 +6,7 @@ You can try this script to make the process of downloading many files in connect
 # This script allows downloading CMIP5 climate variables automatically from 
 #  the climate explorer KNMI Web link "http://climexp.knmi.nl"
 
-## Created by           abdlekader.mezghani@met.no 
+## Created by           abdelkader.mezghani@met.no 
 ## Created              2012-09-18
 ## Updated by           kajsa.parding@met.no
 ## last updates         2016-09-27
