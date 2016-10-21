@@ -116,7 +116,7 @@ if (param=='t2m') {
 if (param=='mu') {
   reanalysis <- 'air.mon.mean.nc'
   FUN='wetmean'
-  FUNX='meanx'
+  FUNX='C.C.eq'
   pattern='tas_Amon_ens'
   predictand <- '<path>/rr.nordic.rda'
   varid <- 'precip'
