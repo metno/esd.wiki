@@ -163,13 +163,13 @@ print('predictand')
   } else if (length(month(subset(predictor,it=it)))==0)
     predictor <- subset(as.4seasons(T2M,FUNX=FUNX),it=it) 
   
-  print(paste('Generating dse.kss.t2m.rcp45.',it,'.rda',sep=''))
+  print(paste('Generating dse.kss.',param,'.',rcp,'.',it,'.rda',sep=''))
   
   ## Carry out the downscaling:
   if (!file.exists(paste('dse.kss.t2m.',rcp,',.',it,'.rda',sep=''))) {
     Z <- downscale(Y,predictor,it,param,rcp='rcp26',FUN=FUN,FUNX=FUNX,
                    lon=lon,lat=lat,verbose=verbose)
-    save(file=paste(outdir,'dse.kss.t2m.',rcp,'.',it,'.rda',sep=''),Z)
+    save(file=paste(outdir,'dse.kss.',param,'.',rcp,'.',it,'.rda',sep=''),Z)
   }
   
  
