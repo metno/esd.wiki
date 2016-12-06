@@ -17,7 +17,7 @@ As the library has been built on R system, it inherits from the large number of 
 >* [How to install the package and load the library?](https://github.com/metno/esd/wiki/0.-How-to-install%3F)
 * [Some recommendations before starting using the library.](https://github.com/metno/esd/wiki/1.-Before-Starting)
 
-The **esd** library can be easily tailored to various downscaling projects with few adaptations such as the few examples shown here. Further examples are presented as (Rmarkdown)[https://github.com/metno/esd_Rmarkdown] files and [Rshiny apps](https://github.com/metno/esd_Rshiny) also available on github.com.
+The **esd** library can be easily tailored to various downscaling projects with few adaptations such as the few examples shown here. Further examples are presented as [Rmarkdown](https://github.com/metno/esd_Rmarkdown) files and [Rshiny apps](https://github.com/metno/esd_Rshiny) also available on github.com.
 
 The main functionalities of the `esd` are 
 
