@@ -19,3 +19,31 @@ demo(CORDEX.ESD.exp.1.tn,ask=FALSE)
 
 * [Part 1: How to work with climate station data](https://youtu.be/FmiUm842ypc)
 
+The R-code used in this demo is as following: 
+
+```r2
+## Demonstration of the esd-package: part 1 - working with climate station data
+##
+## @RasmusBenestad, Oslo, Norway, 2019-01-07
+
+library(esd)
+Y <- station(param='precip',src='ghcnd',cntr='Mozambique')
+map(Y,FUN='nv',new=FALSE)
+diagnose(Y,new=FALSE)
+y <- subset(Y,is='BEIRA')
+summary(y)
+plot(y,new=FALSE)
+plot(annual(y,FUN='sum',n.min=200),new=FALSE)
+vis(y)
+
+ss <- select.station(src='ghcnd',param='tmax',lon=c(-30,-10),lat=c(-10,10))
+map(ss,new=FALSE)
+Z <- station(ss)
+plot(anomaly(Z),map.show=FALSE,new=FALSE)
+
+X <- retrieve('~/OpenClimateData/data/precip.Asia.nc')
+map(X,FUN='max',new=FALSE)
+wheel(subset(X,is=1))
+diagnose(X,new=FALSE)
+```
+
