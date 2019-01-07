@@ -15,5 +15,7 @@ demo(CORDEX.ESD.exp.1.pr,ask=FALSE)
 demo(CORDEX.ESD.exp.1.tx,ask=FALSE)
 demo(CORDEX.ESD.exp.1.tn,ask=FALSE)
 ```
+# Demonstration videos stored on YoutTube:
 
+* [Part 1: How to work with climate station data](https://youtu.be/FmiUm842ypc)
 
