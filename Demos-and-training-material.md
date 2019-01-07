@@ -19,7 +19,7 @@ demo(CORDEX.ESD.exp.1.tn,ask=FALSE)
 
 * [Part 1: How to work with climate station data](https://youtu.be/FmiUm842ypc)
 
-The R-code used in this demo is as following: 
+The R-code used in the part1 demo is as following: 
 
 ```r2
 ## Demonstration of the esd-package: part 1 - working with climate station data
