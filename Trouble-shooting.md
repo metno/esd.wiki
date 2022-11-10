@@ -72,5 +72,17 @@ A possible fix may be to either install R directly under 'C:/' or create a symbo
  *** caught segfault ***
 address 0x58, cause 'memory not mapped'
 ```
-
 Happens when reading netCDF files (retrieve). Check ifd you have the latest version of ncdf. Also try ncdf4.
+
+## Writing and checking log files  
+In order to investigate if the calculations are correct and check all the details that are outputted in the R environment, one could use the function `sink` which drives the R output into an external connection such as `outputR.txt` then it becomes much easier to follow and double check all the R outputs.  
+```r2
+# As an example, to check all the CMIP6 files that are available from ESGF, one can use the function `meta.ESGF`. 
+# To save all the outputs into a file, one can do the following
+# Create and open the connection as
+sink("outputR.txt")
+# Set verbose = TRUE, to display details of the calculations
+meta.test <- meta.ESGF(verbose = TRUE)
+# Close the connection as
+sink() 
+```
