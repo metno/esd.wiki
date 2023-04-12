@@ -43,4 +43,7 @@ The main functionalities of the `esd` are
   * Plots for esd objects (`plot()`)
   * Maps for esd objects (`map()`)
 
+### Presentations
+  * [The esd R package](https://docs.google.com/presentation/d/1i0AveryP0c_rNN9O-thR8JDm6RYaFl77BL5lh3PEzQI/edit?usp=sharing)
+  * [The R-package ‘esd’](https://docs.google.com/presentation/d/1E7V3wj9dlOmsjaPiAzhplSw4pYsfu6DLfx7UtedaQuE/edit?usp=sharing)
 
