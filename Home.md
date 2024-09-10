@@ -12,9 +12,9 @@ manual()
 
 If you use **esd** and want to register, please use [our form](https://docs.google.com/forms/d/1YkS6m0Lod5xoPVoULYG_t9fBn1h7wqsIo-K1IfpCRU4/edit). If we know that there are many who use it, then it  will give us stronger justification to spend our effort on further developement. We also have a [Facebook page](https://www.facebook.com/Rclimateanalysis) where we announce changes etc.
 
-Please cite the esd package as following: _Benestad et al.. (2015). esd V1.0. Zenodo. 10.5281/zenodo.29385 (http://dx.doi.org/10.5281/zenodo.29385)_. You can also view the contents of these reports on [http://metno.github.io/esd/](http://metno.github.io/esd/).
+Please cite the esd package as following: _Benestad et al.. (2015). esd V1.0. Zenodo. 10.5281/zenodo.29385 (http://dx.doi.org/10.5281/zenodo.29385)_. You can also view the contents of these reports on [http://metno.github.io/esd/](http://metno.github.io/esd/), and there is also information about the package on [https://sites.google.com/met.no/r-esd](https://sites.google.com/met.no/r-esd).
 
-The **esd** is a new generation of analysis and downscaling tool that originated from **clim.pact**, and the [compendium](http://rcg.gvc.gu.se/edu/esd.pdf) on downscaling still applies to **esd** in general, but the examples are old and specific to **clim.pact**. Its principles are similar to those of [Tidyverse](https://r4ds.hadley.nz/intro).
+The **esd-package** is a new generation of analysis and downscaling tool that originated from **clim.pact**, and the [compendium](http://rcg.gvc.gu.se/edu/esd.pdf) on downscaling still applies to **esd** in general, but the examples are old and specific to **clim.pact**. Its principles are similar to those of [Tidyverse](https://r4ds.hadley.nz/intro).
 
 It consists in i) retrieving and manipulating large samples of climate and model data from various sources, ii) computing Empirical Orthogonal Functions (EOFs), Principal Component Analysis (PCA), and Multi-Variate Regressions (MVRs) using very simple R commands and procedures (See Examples).
 
