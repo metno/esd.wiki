@@ -1,31 +1,57 @@
-Welcome to the esd wiki!
+# Welcome to the **esd** Wiki!
 
-The **esd** R package or library is made freely available by the Norwegian Meteorological Institute ([MET Norway](http:\met.no)) and is for use by the climate community (see [documentation](http://t.co/5D9aWFRJrc) and 
- ['Heavy MET talk' on YouTube](https://www.youtube.com/watch?v=ukInbkU0Ncs)). It was primarily built for statistical [downscaling](http://climatescience.oxfordre.com/view/10.1093/acrefore/9780190228620.001.0001/acrefore-9780190228620-e-27) of climate variables and parameters form global climate models (e.g. ENSEMBLEs, CMIP3/5/6 model results), and has recently been extended to deal with data I/O (e.g. global climate datasets), statistical analysis, and visualization. It also incorporates various aspects of machine learning (ML) techniques, and we hope it will provide a toolbox that is a step towards a solution to the problem described in [the opinion piece by Greene and Thirumalai (2019)](https://eos.org/opinions/its-time-to-shift-emphasis-away-from-code-sharing?utm_source=eos&utm_medium=email&utm_campaign=EosBuzz022219).
+The **esd** R package (or library) is freely provided by the Norwegian Meteorological Institute ([MET Norway](http://met.no)) for use within the climate community. See the [documentation](http://t.co/5D9aWFRJrc) and the [*Heavy MET Talk* on YouTube](https://www.youtube.com/watch?v=ukInbkU0Ncs) for more information.
 
-Once the **esd** R package is installed, you can get access to a compendium on empirical-statistical downscaling and the manual cited above (R will download a PDF-document) 
+The package was primarily designed for statistical [downscaling](http://climatescience.oxfordre.com/view/10.1093/acrefore/9780190228620.001.0001/acrefore-9780190228620-e-27) of climate variables and parameters derived from global climate models (e.g., ENSEMBLEs, CMIP3/5/6 model results). It has since been extended to handle data I/O (e.g., global climate datasets), statistical analysis, and visualization. Additionally, it incorporates aspects of machine learning (ML) techniques, offering a toolbox aimed at addressing challenges like those described in [Greene and Thirumalai (2019)](https://eos.org/opinions/its-time-to-shift-emphasis-away-from-code-sharing?utm_source=eos&utm_medium=email&utm_campaign=EosBuzz022219).
 
-```r2
+# Getting Started
+
+Once the **esd** R package is installed, you can access a compendium on empirical-statistical downscaling, along with the manual mentioned above. To download the PDF documentation, use the following commands in R:
+
+```r
 ABC4ESD()
 manual()
 ```
 
-If you use **esd** and want to register, please use [our form](https://docs.google.com/forms/d/1YkS6m0Lod5xoPVoULYG_t9fBn1h7wqsIo-K1IfpCRU4/edit). If we know that there are many who use it, then it  will give us stronger justification to spend our effort on further developement. We also have a [Facebook page](https://www.facebook.com/Rclimateanalysis) where we announce changes etc, and there is also information about the package on [https://sites.google.com/met.no/r-esd](https://sites.google.com/met.no/r-esd).
+If you use **esd**, we encourage you to register using [this form](https://docs.google.com/forms/d/1YkS6m0Lod5xoPVoULYG_t9fBn1h7wqsIo-K1IfpCRU4/edit). Knowing how many people use the package helps justify further development. We also have a [Facebook page](https://www.facebook.com/Rclimateanalysis) where we announce updates and share information. Additional details about the package are available at [this site](https://sites.google.com/met.no/r-esd).
 
-Please cite the esd package as following: _Benestad et al.. (2015). esd V1.0. Zenodo. 10.5281/zenodo.29385 (http://dx.doi.org/10.5281/zenodo.29385)_. You can also view the contents of these reports on [http://metno.github.io/esd/](http://metno.github.io/esd/).
+---
 
-The **esd-package** is a new generation of analysis and downscaling tool that originated from **clim.pact**, and the [compendium](http://rcg.gvc.gu.se/edu/esd.pdf) on downscaling still applies to **esd** in general, but the examples are old and specific to **clim.pact**. Its principles are similar to those of [Tidyverse](https://r4ds.hadley.nz/intro).
+## Citation
 
-It consists in i) retrieving and manipulating large samples of climate and model data from various sources, ii) computing Empirical Orthogonal Functions (EOFs), Principal Component Analysis (PCA), and Multi-Variate Regressions (MVRs) using very simple R commands and procedures (See Examples).
+If you use the **esd** package, please cite it as follows:  
+_Benestad et al. (2015). esd V1.0. Zenodo. [10.5281/zenodo.29385](http://dx.doi.org/10.5281/zenodo.29385)._  
 
-The **esd** library has been built with the emphasis of traceability, compatibility, and transparency of the data, methods, procedures, and results. 
+The contents of related reports can also be viewed at [http://metno.github.io/esd/](http://metno.github.io/esd/).
 
-As the library has been built on R system, it inherits from the large number of R built-in functions and procedures.
+---
 
->* [How to install the package and load the library?](https://github.com/metno/esd/wiki/0.-How-to-install%3F)
-* [Some recommendations before starting using the library.](https://github.com/metno/esd/wiki/1.-Before-Starting)
+## About the Package
 
-The **esd** library can be easily tailored to various downscaling projects with few adaptations such as the few examples shown here. Further examples are presented as [Rmarkdown](https://github.com/metno/esd_Rmarkdown) files and [Rshiny apps](https://github.com/metno/esd_Rshiny) also available on github.com.
+The **esd** package is a next-generation tool for analysis and downscaling, originating from **clim.pact**. While the [compendium](http://rcg.gvc.gu.se/edu/esd.pdf) on downscaling still applies to **esd**, the examples are somewhat outdated and specific to **clim.pact**. The package's principles align with those of [Tidyverse](https://r4ds.hadley.nz/intro).
+
+### Key Features
+
+1. **Data Handling**:  
+   - Retrieve and manipulate large climate/model datasets from various sources.  
+   - Compute Empirical Orthogonal Functions (EOFs), Principal Component Analysis (PCA), and Multi-Variate Regressions (MVRs) using simple R commands and procedures.  
+
+2. **Emphasis on Quality**:
+   - Built with traceability, compatibility, and transparency in mind for data, methods, procedures, and results.
+
+3. **Leverages R**:
+   - Inherits functionality from R's extensive built-in functions and procedures.
+
+---
+
+## Installation and Recommendations
+
+>* [How to install the package and load the library?](https://github.com/metno/esd/wiki/0.-How-to-install%3F)  
+>* [Recommendations before starting.](https://github.com/metno/esd/wiki/1.-Before-Starting)
+
+---
+
+## Main Functionalities
 
 The main functionalities of the `esd` are 
 
@@ -53,4 +79,3 @@ The main functionalities of the `esd` are
 ### Presentations
   * [The esd R package](https://docs.google.com/presentation/d/1i0AveryP0c_rNN9O-thR8JDm6RYaFl77BL5lh3PEzQI/edit?usp=sharing)
   * [The R-package ‘esd’](https://docs.google.com/presentation/d/1E7V3wj9dlOmsjaPiAzhplSw4pYsfu6DLfx7UtedaQuE/edit?usp=sharing)
-
