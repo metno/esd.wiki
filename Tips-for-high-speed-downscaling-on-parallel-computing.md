@@ -1,17 +1,31 @@
-If you are going to downscale large ensembles of simulations (e.g. CMIP5 and/or different emission scenarios) and/or many different station series, then it is wise to carry out the downscaling in parallel processes on a cluster of computers (on Linux platforms, of course). One way to do this is to first write a a bash-script a bit like this to set up a number of different jobs, which then can be queued seperately:
+# Automating Downscaling for Large Ensembles with Parallel Processing
 
-```r2
+When working with large ensembles of climate simulations (e.g., CMIP5/CMIP6) across multiple emission scenarios or numerous station time series, parallelizing the downscaling process on a Linux cluster can significantly improve efficiency.
+
+This example focuses on downscaling Nordic temperature data using the esd package for the Norwegian Climate Service. It provides a systematic approach to handle seasonal, parameter-specific tasks across various emission scenarios (e.g., RCP45, RCP85) and includes functionality for:
+
+ - Filling missing data.
+ - Performing PCA-based regression.
+ - Running ensemble downscaling.
+
+This guide demonstrates how to automate downscaling tasks using a combination of bash scripts, job scripts, and R scripts.
+
+---
+
+## Step 1: Bash Script for Job Submission
+
+The bash script iterates over parameters, seasons, and emission scenarios to generate and submit individual jobs for parallel execution.
+
+### Bash Script:
+```bash
 #!/bin/bash
 
 echo "Submit downscaling jobs for KSS as parallel tasks"
 for PARAM in t2m mu fw
-#for PARAM in t2m #TEST
 do  
   for SEASON in djf mam jja son 
-  #for SEASON in djf # TEST
   do
     for RCP in rcp45 rcp85 rcp26
-    #for RCP in rcp45
     do
       echo dse4KSS.$PARAM.$SEASON.$RCP.job
       sed 's|param|'$PARAM'|;
@@ -23,9 +37,20 @@ do
 done 
 ```
 
-The job-script template looks like this:
+### Explanation:
+1. **Parameters (`PARAM`)**: Variables to downscale (e.g., `t2m` for temperature, `mu` for mean precipitation, `fw` for wet frequency).
+2. **Seasons (`SEASON`)**: Seasonal subsets (e.g., `djf`: December-February, `mam`: March-May).
+3. **Emission Scenarios (`RCP`)**: Scenarios like `rcp45`, `rcp85`, and `rcp26`.
+4. **Job Template**: The script uses `sed` to replace placeholders in a job-script template with specific values for each combination of parameters, seasons, and scenarios, and submits the job using `qsub`.
 
-```r2
+---
+
+## Step 2: Job Script Template
+
+The job script template defines the parameters for each individual job submitted to the cluster.
+
+### Job Script Template:
+```bash
 #!/bin/bash -f
 #$ -S /bin/bash
 #$ -N dse4KSS_param.rcp.season_JOB 
@@ -35,14 +60,47 @@ The job-script template looks like this:
 #$ -m ae
 #$ -o <output-path>/dse-t2m4KSS_JOB.$JOB_ID.out
 #$ -e <output-path>/dse-t2m4KSS_JOB.$JOB_ID.err
-# ---------------------------
-  
-#module add netcdf R 
 
+# Load required modules
+# module add netcdf R 
+
+# Execute the R script
 Rscript <path-to-R-script>/dse4KSS.R 'param' 'rcp' 'season'
 ```
-The R-script itself looks like this:
 
+### Explanation:
+1. **Job Name (`#$ -N`)**: Dynamically replaced with the parameter, season, and RCP scenario.
+2. **Wall Time (`#$ -l h_rt`)**: Specifies the maximum runtime for the job (e.g., 30 minutes).
+3. **Queue (`#$ -q`)**: Specifies the queue for parallel execution.
+4. **Email Notification (`#$ -M`)**: Sends notifications for job events (e.g., abort, exit).
+5. **Output/Error Logs**: Directs output and error logs to specific files.
+
+---
+
+## Step 3: R Script for Downscaling
+
+### R Script: Downscaling Nordic Temperatures for KSS
+
+This R script performs downscaling for Nordic temperature data using the **esd** package. The script is designed to handle seasonal and parameter-specific downscaling tasks for different emission scenarios (e.g., RCP45, RCP85). It includes functionality for filling missing data, performing PCA-based regression, and running ensemble downscaling.
+
+---
+
+### Overview
+
+### Key Features:
+1. **Handles Missing Data**: Uses PCA-based regression to fill missing data.
+2. **Flexible Parameters**: Allows user-specified parameters (`t2m`, `mu`, `fw`) and functions (`mean`, `wetmean`, etc.).
+3. **Seasonal Downscaling**: Supports seasonal subsets (e.g., DJF, MAM).
+4. **Emission Scenarios**: Processes multiple RCP scenarios (e.g., RCP45, RCP85).
+5. **Predictor and Predictand**: Retrieves large-scale predictors and station-based predictands.
+
+---
+
+### Script: Downscaling Process
+
+The R script performs the actual downscaling for each job using the **esd** package.
+
+### R Script:
 ```r2
 #!/usr/bin/env Rscript
 args=commandArgs(trailingOnly=TRUE)
