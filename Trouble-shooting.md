@@ -1,77 +1,110 @@
-First thing if you have a problem, try to run the function with `verbose` set to `TRUE`, if there is a `verbose` argument. E.g.
+# Debugging and Troubleshooting in **esd**
 
-```r2
-normal.period <- subset(Oslo,it=c(1961,1990),verbose=TRUE)
+When encountering issues with the **esd** package, there are several strategies you can use to debug your code and identify potential problems. This guide provides tips, examples, and solutions for common issues related to the **esd** package.
+
+---
+
+## Debugging with `verbose`
+
+If a function has a `verbose` argument, setting `verbose = TRUE` can provide helpful messages about the process, which may give you clues about the issue. For example:
+
+```r
+normal.period <- subset(Oslo, it = c(1961, 1990), verbose = TRUE)
 ```
 
-The messages produced may give you a clue about the problem. Also try the examples provided in the manual, if you can find it (e.g. type `?subset`). Try to do the analysis with the data provided in `esd`. The problem may be that the data structure is not quite right, that some attributes are missing, etc. Often the problem can be fixed re-setting the attributes.
+**What to check:**
+- Look at the messages printed to identify missing attributes, data structure issues, or unexpected behavior.
+- If the issue persists, test the function with the provided examples in the manual (e.g., `?subset`) or with the sample data included in **esd**.
 
-The `esd` package comes with some sample data like `Oslo`, `Ferder`, `bjornholt`, `NACD` (`station(src='nacd')`) and large-scale filtered versions of some reanalyses (see eg `?t2m.NCEP`). If you have troubles, then you can try to repeat the analysis with data objects provided in `esd` to see if the problem is related to the structure of the data objects - sometimes a mis-specified attribute may cause the the analysis to halt.
+---
 
-Another general approach to debug the code is to use ```trace()``` and ```traceback()``` to identify the function causing the computation to stop. E.g.
+## Sample Data in **esd**
 
-```r2
+The **esd** package provides several sample datasets for testing and debugging:
+- **Station Data**: `Oslo`, `Ferder`, `bjornholt`, `NACD` (accessed by `station(src = 'nacd')`).
+- **Large-Scale Data**: Filtered reanalyses (e.g., `t2m.NCEP`, `?t2m.NCEP`).
+
+**Tip**: If your analysis fails, try repeating it with sample data from **esd** to check whether the problem is related to the structure of your data objects. A mis-specified or missing attribute might be causing the issue.
+
+---
+
+## Debugging with `trace()` and `traceback()`
+
+You can use the following functions to identify where a computation stops:
+- `trace()`: Tracks the flow of execution through a function.
+- `traceback()`: Displays the sequence of function calls leading to an error.
+
+### Example:
+```r
 data(Oslo)
-trace(PCA(Oslo))
-traceback()
+trace(PCA(Oslo))  # Add trace to the PCA function
+traceback()       # Identify where the error occurs
 ```
 
-## Problem reading in netCDF data
-One solution is to read in the data 'manually':
+---
 
-```r2
-## Sea surface temperature data from http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html
-  ## Get sea surface temperatures from NOAA
+## Problem Reading netCDF Data
 
-  ## Read the data 'manually' 
-  ncid <- nc_open('/disk1/sst.mnmean.nc')
-  x <- ncvar_get(ncid,'sst')
-  lon <-  ncvar_get(ncid,'lon')
-  lat <-  ncvar_get(ncid,'lat')
-  tim <-  ncvar_get(ncid,'time')
-  nc_close(ncid)
-  ## Read the land-sea mask
-  ncid <- nc_open('/disk1/lsmask.nc')
-  lsm <- ncvar_get(ncid)
-  nc_close(ncid)
-  ## Prepare the data
-  d <- dim(x)
-  dim(x) <- c(d[1]*d[2],d[3])
-  x[c(lsm)==0,] <- NA  # Set land-points to NA
-  X <- zoo(t(x),order.by=as.Date(tim + julian(as.Date('1800-1-1'))))
-  sst <- as.field(X,lon=lon,lat=lat,param='sst',unit='deg C',
-                  longname='Sea surface Temperature',ref='Reynolds OI SST',
-   src='NOAA Optimum Interpolation (OI) Sea Surface Temperature (SST) V2',
-   url='http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html')
-  
-  ## Estimate annual mean SST:
-  SST <- annual(sst)
-  SST <- subset(SST,it=c(start(SST),2014)) # Remove the incomplete 2015
-  save(file='/disk1/SST.rda',SST,sst)
+When encountering issues with reading netCDF files, you can read the data manually as a workaround. Below is an example for retrieving sea surface temperature (SST) data from NOAA:
+
+### Example: Reading netCDF Data
+```r
+# Open the netCDF file
+ncid <- nc_open('/disk1/sst.mnmean.nc')
+x <- ncvar_get(ncid, 'sst')
+lon <- ncvar_get(ncid, 'lon')
+lat <- ncvar_get(ncid, 'lat')
+tim <- ncvar_get(ncid, 'time')
+nc_close(ncid)
+
+# Read land-sea mask
+ncid <- nc_open('/disk1/lsmask.nc')
+lsm <- ncvar_get(ncid)
+nc_close(ncid)
+
+# Prepare the data
+d <- dim(x)
+dim(x) <- c(d[1] * d[2], d[3])
+x[c(lsm) == 0, ] <- NA  # Mask land points
+X <- zoo(t(x), order.by = as.Date(tim + julian(as.Date('1800-1-1'))))
+
+# Convert to esd field object
+sst <- as.field(X, lon = lon, lat = lat, param = 'sst', unit = 'deg C',
+                longname = 'Sea surface temperature',
+                ref = 'Reynolds OI SST',
+                src = 'NOAA Optimum Interpolation (OI) SST V2',
+                url = 'http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.oisst.v2.html')
+
+# Estimate annual mean SST
+SST <- annual(sst)
+SST <- subset(SST, it = c(start(SST), 2014))  # Remove incomplete 2015
+save(file = '/disk1/SST.rda', SST, sst)
 ```
 
-There have been some problems for some windows platforms which may be due to different language set-ups in R and in Windows:
+---
 
-```r2
-install_local('../Downloads/esd-master.zip')
-Installing esd
-"C:/Program Files/R/R-3.2.0/bin/x64/R" --no-site-file --no-environ --no-save  \
-  --no-restore CMD INSTALL  \
-  "C:/Users/mja/AppData/Local/Temp/RtmpqIAipE/devtools2ce473df32e8/esd-master"  \
-  --library="C:/Users/mja/Documents/R/win-library/3.2" --install-tests
+## Platform-Specific Issues
 
+### Problem: Installing **esd** on Windows
+On some Windows platforms, language setup differences may cause issues when installing **esd**. For example:
+```plaintext
 C:\Program gjenkjennes ikke som en intern eller ekstern kommando,
 kj›rbart program eller satsvis fil.
 Error: Command failed (1)
 ```
-A possible fix may be to either install R directly under 'C:/' or create a symbolic link called 'Program Files' on 'C:\' that points to the correct directory holding the folder 'R'. 
 
-## Crash
+**Solution**:
+1. Install R directly under `C:/` instead of `C:/Program Files/`.
+2. Alternatively, create a symbolic link called `Program Files` on `C:/` that points to the correct directory holding the R folder.
 
-```r2
- *** caught segfault ***
-address 0x58, cause 'memory not mapped'
-```
+---
+
+## Crash While Reading netCDF Files
+
+### Problem:
+```plaintext
+*** caught segfault ***
+address 0x58, cause 'memory not mapped
 Happens when reading netCDF files (retrieve). Check ifd you have the latest version of ncdf. Also try ncdf4.
 
 ## Writing and checking log files  
