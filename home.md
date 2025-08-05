@@ -12,7 +12,6 @@ The esd package addresses some of these challenges by providing tools that integ
     
 By adhering to the FAIR principles (Findable, Accessible, Interoperable, and Reusable), esd promotes reproducibility and accessibility in climate data analysis.
 
-
 # Getting Started
 
 Once the **esd** R package is installed, you can access a compendium on empirical-statistical downscaling, along with the manual mentioned above. To download the PDF documentation, use the following commands in R:
