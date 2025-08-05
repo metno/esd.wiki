@@ -2,7 +2,17 @@
 
 The **esd** R package (or library) is freely provided by the Norwegian Meteorological Institute ([MET Norway](http://met.no)) for use within the climate community. See the [documentation](http://t.co/5D9aWFRJrc) and the [*Heavy MET Talk* on YouTube](https://www.youtube.com/watch?v=ukInbkU0Ncs) for more information.
 
-The package was primarily designed for statistical [downscaling](http://climatescience.oxfordre.com/view/10.1093/acrefore/9780190228620.001.0001/acrefore-9780190228620-e-27) of climate variables and parameters derived from global climate models (e.g., ENSEMBLEs, CMIP3/5/6 model results). It has since been extended to handle data I/O (e.g., global climate datasets), statistical analysis, and visualization. Additionally, it incorporates aspects of machine learning (ML) techniques, offering a toolbox aimed at addressing challenges like those described in [Greene and Thirumalai (2019)](https://eos.org/opinions/its-time-to-shift-emphasis-away-from-code-sharing?utm_source=eos&utm_medium=email&utm_campaign=EosBuzz022219).
+The package was primarily designed for statistical [downscaling](http://climatescience.oxfordre.com/view/10.1093/acrefore/9780190228620.001.0001/acrefore-9780190228620-e-27) of climate variables and parameters derived from global climate models (e.g., ENSEMBLEs, CMIP3/5/6 model results). It has since been extended to handle data I/O (e.g., global climate datasets), statistical analysis, and visualization. Additionally, it incorporates aspects of machine learning (ML) techniques, offering a toolbox aimed at addressing challenges like those described in [Greene and Thirumalai (2019)](https://eos.org/opinions/its-time-to-shift-emphasis-away-from-code-sharing?utm_source=eos&utm_medium=email&utm_campaign=EosBuzz022219) such as:
+Here’s a concise summary of the challenges described in Greene and Thirumalai (2019) such as:
+
+  - Sharing code is insufficient due to poor documentation, dependency issues, and limited data accessibility, which hinder **reproducibility**: .
+  - No strong incentives to prioritize **transparency**, documentation, or adherence to coding best practices, leading to inconsistent workflows.
+  - Lack of formal training in software development, and **insufficient collaboration** with software experts exacerbates technical debt and usability issues.
+
+    The esd package addresses some of these challenges by providing tools that integrate metadata with climate data, ensuring traceability and transparency.
+    
+By adhering to the FAIR principles (Findable, Accessible, Interoperable, and Reusable), esd promotes reproducibility and accessibility in climate data analysis.
+
 
 # Getting Started
 
