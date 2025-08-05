@@ -53,10 +53,10 @@ The **esd** package is a next-generation tool for analysis and downscaling, orig
 
 ---
 
-## Installation and Recommendations
+## Recommendations and Installation
 
+>* [Recommendations before starting.](https://github.com/metno/esd/wiki/0.-ReadMe)
 >* [How to install the package and load the library?](https://github.com/metno/esd/wiki/1.-How-to-install%3F)  
->* [Recommendations before starting.](https://github.com/metno/esd/wiki/1.-ReadMe)
 
 ---
 
