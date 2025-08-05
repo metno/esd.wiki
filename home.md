@@ -8,7 +8,7 @@ The package was primarily designed for statistical [downscaling](http://climates
   - No strong incentives to prioritize **transparency**, documentation, or adherence to coding best practices, leading to inconsistent workflows.
   - Lack of formal training in software development, and **insufficient collaboration** with software experts exacerbates technical debt and usability issues.
 
-    The esd package addresses some of these challenges by providing tools that integrate metadata with climate data, ensuring traceability and transparency.
+The esd package addresses some of these challenges by providing tools that integrate metadata with climate data, ensuring traceability and transparency.
     
 By adhering to the FAIR principles (Findable, Accessible, Interoperable, and Reusable), esd promotes reproducibility and accessibility in climate data analysis.
 
