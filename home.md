@@ -1,6 +1,6 @@
 # Welcome to the **esd** Wiki!
 
-The **esd** R package (or library) is freely provided by the Norwegian Meteorological Institute ([MET Norway](http://met.no)) for use within the climate community. See the [documentation](http://t.co/5D9aWFRJrc) and the [*Heavy MET Talk* on YouTube](https://www.youtube.com/watch?v=ukInbkU0Ncs) for more information.
+The **esd** R package (or library) is freely provided by the Norwegian Meteorological Institute ([MET Norway](http://met.no)) for use within the climate community. See the [documentation](http://t.co/5D9aWFRJrc) and the [*Heavy MET Talk* on YouTube](https://www.youtube.com/watch?v=ukInbkU0Ncs) for more information. In case you do not want to download the document, you can also navigate the documentation from [here](https://metno.github.io/esd).
 
 The package was primarily designed for statistical [downscaling](http://climatescience.oxfordre.com/view/10.1093/acrefore/9780190228620.001.0001/acrefore-9780190228620-e-27) of climate variables and parameters derived from global climate models (e.g., ENSEMBLEs, CMIP3/5/6 model results). It has since been extended to handle data I/O (e.g., global climate datasets), statistical analysis, and visualization. Additionally, it incorporates aspects of machine learning (ML) techniques, offering a toolbox aimed at addressing challenges like those described in [Greene and Thirumalai (2019)](https://eos.org/opinions/its-time-to-shift-emphasis-away-from-code-sharing?utm_source=eos&utm_medium=email&utm_campaign=EosBuzz022219):
 
