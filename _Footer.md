@@ -1,1 +1,1 @@
-Copyright of MET Norway 2025
+Copyright of MET Norway 2026
